@@ -4,7 +4,6 @@ import BoxMovie from "@/components/BoxMovie";
 import { Button } from "@/components/ui/button";
 import { useDiscoverMovies } from "@/hooks/useMovie";
 import { Movie } from "@/types/movie.type";
-import Link from "next/link";
 import React, { useEffect, useState } from "react";
 
 const NewRelease: React.FC = () => {

@@ -15,14 +15,16 @@ import {
 } from "@/components/ui/sheet";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import SearchInput from "./SearchInput";
 
 const Header: React.FC = () => {
   const router = useRouter();
   const [query, setQuery] = useState("");
+  const [showSearch, setShowSearch] = useState(false);
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === "Enter" && query.trim() !== "") {
-      router.push(`/search?query=${encodeURIComponent(query.trim())}`);
+      router.push(`/search?q=${encodeURIComponent(query.trim())}`);
     }
   };
   return (
@@ -54,7 +56,26 @@ const Header: React.FC = () => {
         </div>
 
         <div className="flex items-center gap-6 h-screen">
-          <Search className="text-white md:hidden cursor-pointer" />
+          {!showSearch ? (
+            <Search
+              onClick={() => setShowSearch(true)}
+              className="text-white md:hidden cursor-pointer"
+            />
+          ) : (
+            <X
+              onClick={() => setShowSearch(false)}
+              className="text-white md:hidden cursor-pointer"
+            />
+          )}
+          {(showSearch ||
+            (typeof window !== "undefined" && window.innerWidth >= 768)) && (
+            <SearchInput
+              query={query}
+              setQuery={setQuery}
+              handleKeyDown={handleKeyDown}
+              className="md:hidden"
+            />
+          )}
           <Sheet>
             <SheetTrigger>
               <AlignJustify className="text-white md:hidden" />
@@ -97,22 +118,12 @@ const Header: React.FC = () => {
           </Sheet>
         </div>
 
-        <div className="relative w-60 h-14 hidden md:inline">
-          <Input
-            className="w-full h-full rounded-2xl text-neutral-100 ps-12 border-neutral-600 backdrop-blur-sm bg-neutral-800/40"
-            placeholder="Search Movie"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            onKeyDown={handleKeyDown}
-          />
-          {query && (
-            <X
-              className="absolute right-3 top-1/2 transform -translate-y-1/2 text-neutral-500 hover:text-neutral-200 cursor-pointer"
-              onClick={() => setQuery("")}
-            />
-          )}
-          <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-neutral-500" />
-        </div>
+        <SearchInput
+          query={query}
+          setQuery={setQuery}
+          handleKeyDown={handleKeyDown}
+          className="hidden md:inline w-60"
+        />
       </nav>
     </header>
   );
