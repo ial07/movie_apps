@@ -194,7 +194,7 @@ const DetailPage: React.FC<DetailPageProps> = ({ movie, topCast, topCrew }) => {
 
                 <div className="w-full p-5 flex flex-col items-center justify-center bg-black border border-neutral-800 rounded-2xl gap-3">
                   <Image
-                    src="/Icon/Video.svg"
+                    src="/Icon/video.svg"
                     width={20}
                     height={20}
                     alt="Video"
