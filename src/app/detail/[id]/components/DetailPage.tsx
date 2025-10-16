@@ -15,6 +15,7 @@ import { motion, AnimatePresence } from "motion/react";
 import toast from "react-hot-toast";
 import TrailerFrame from "@/components/TrailerFrame";
 import { Movie } from "@/types/movie.type";
+import { formatDate } from "@/lib/dataFormat";
 
 interface DetailPageProps {
   movie: MovieDetail;
@@ -119,7 +120,7 @@ const DetailPage: React.FC<DetailPageProps> = ({ movie, topCast, topCrew }) => {
               <div className="flex items-center gap-2">
                 <CalendarDays width={18} className="text-white" />
                 <span className="text-sm md:text-md text-white">
-                  {movie.release_date}
+                  {formatDate(movie.release_date)}
                 </span>
               </div>
 
@@ -187,7 +188,7 @@ const DetailPage: React.FC<DetailPageProps> = ({ movie, topCast, topCrew }) => {
                   />
                   <span className="text-xs md:text-md text-white">Rating</span>
                   <span className="text-lg md:text-xl text-white font-semibold">
-                    {movie.vote_average}/10
+                    {Number(movie.vote_average).toFixed(1)}/10
                   </span>
                 </div>
 
@@ -281,7 +282,7 @@ const DetailPage: React.FC<DetailPageProps> = ({ movie, topCast, topCrew }) => {
                 <Image src="/Icon/Star.svg" width={20} height={20} alt="Star" />
                 <span className="text-xs md:text-md text-white">Rating</span>
                 <span className="text-lg md:text-xl text-white font-semibold">
-                  {movie.vote_average}/10
+                  {Number(movie.vote_average).toFixed(1)}/10
                 </span>
               </div>
 

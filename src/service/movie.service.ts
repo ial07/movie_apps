@@ -51,9 +51,12 @@ export const movieService = {
     params: { api_key: process.env.NEXT_PUBLIC_API_KEY },
   });
 
-  // Find certification for "US" region or fallback
-  const country = data.results.find((r: ReleaseCountry) => r.iso_3166_1 === "US") || data.results[0];
-  const certification = country?.release_dates?.[0]?.certification || "NR"; // NR = Not Rated
+  const country = data.results.find((r: ReleaseCountry) => r.iso_3166_1 === "IN") || data.results[0];
+  let certification = country?.release_dates?.[0]?.certification || "NR"; // NR = Not Rated
+
+  if(certification === "A") {
+    certification = "18+"
+  }
 
   return certification;
 },
