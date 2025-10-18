@@ -96,7 +96,7 @@ const FavoriteNotEmpty: React.FC<FavoriteNotEmptyProps> = ({
             className="bg-primary-300 hover:bg-primary-200 rounded-full p-2 cursor-pointer h-13 w-full md:w-60 mt-6 hidden md:flex"
           >
             Watch Trailer
-            <PlayCircle className="bg-white text-primary-300 rounded-full" />
+            <Image src="/Icon/Play.svg" width={20} height={20} alt="Play" />
           </Button>
         </div>
         <div className="w-50 hidden md:flex justify-end">
@@ -152,7 +152,7 @@ const FavoriteNotEmpty: React.FC<FavoriteNotEmptyProps> = ({
           className="bg-primary-300 hover:bg-primary-200 rounded-full p-2 cursor-pointer h-13 w-[83%]"
         >
           Watch Trailer
-          <PlayCircle className="bg-white text-primary-300 rounded-full" />
+          <Image src="/Icon/Play.svg" width={20} height={20} alt="Play" />
         </Button>
         <motion.div
           whileTap={{ scale: 0.85 }}

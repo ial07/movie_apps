@@ -7,7 +7,7 @@ import { Crew } from "@/types/crew.type";
 import { MovieDetail } from "@/types/movieDetail.type";
 import Image from "next/image";
 import React, { useCallback, useState } from "react";
-import { CalendarDays, Heart, PlayCircle } from "lucide-react";
+import { CalendarDays, Heart } from "lucide-react";
 import { useMovieAgeLimit, useMovieTrailer } from "@/hooks/useMovie";
 import { Button } from "@/components/ui/button";
 import { Video } from "@/types/video.type";
@@ -84,8 +84,6 @@ const DetailPage: React.FC<DetailPageProps> = ({ movie, topCast, topCrew }) => {
 
     // Simpan kembali ke localStorage
     localStorage.setItem("favorites", JSON.stringify(updatedFavorites));
-
-    toast.dismiss("favorite-toast"); // pastikan hanya 1 toast muncul
   }, [liked, movie]);
 
   return (
@@ -131,7 +129,12 @@ const DetailPage: React.FC<DetailPageProps> = ({ movie, topCast, topCrew }) => {
                   className="bg-primary-300 hover:bg-primary-200 rounded-full p-2 cursor-pointer h-13 w-full md:w-60"
                 >
                   Watch Trailer
-                  <PlayCircle className="bg-white text-primary-300 rounded-full" />
+                  <Image
+                    src="/Icon/Play.svg"
+                    width={20}
+                    height={20}
+                    alt="Play"
+                  />
                 </Button>
                 <motion.div
                   whileTap={{ scale: 0.85 }}
@@ -230,7 +233,7 @@ const DetailPage: React.FC<DetailPageProps> = ({ movie, topCast, topCrew }) => {
                 className="bg-primary-300 hover:bg-primary-200 rounded-full p-2 cursor-pointer h-13 w-[83%]"
               >
                 Watch Trailer
-                <PlayCircle className="bg-white text-primary-300 rounded-full" />
+                <Image src="/Icon/Play.svg" width={20} height={20} alt="Play" />
               </Button>
               <motion.div
                 whileTap={{ scale: 0.85 }}

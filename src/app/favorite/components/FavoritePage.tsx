@@ -27,8 +27,6 @@ const FavoritePage: React.FC = () => {
   }, []);
 
   const handleRemoveFavorite = (id: number) => {
-    console.log(id);
-
     const updated = favorites.filter((fav) => fav.id !== id);
     setFavorites(updated);
     localStorage.setItem("favorites", JSON.stringify(updated));

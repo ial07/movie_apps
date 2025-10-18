@@ -1,8 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import React, { useState } from "react";
-import { Input } from "./ui/input";
+import React, { useEffect, useState } from "react";
 import { Search, X, AlignJustify } from "lucide-react";
 import {
   Sheet,
@@ -21,12 +20,20 @@ const Header: React.FC = () => {
   const router = useRouter();
   const [query, setQuery] = useState("");
   const [showSearch, setShowSearch] = useState(false);
+  const [isDesktop, setIsDesktop] = useState(false);
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === "Enter" && query.trim() !== "") {
       router.push(`/search?q=${encodeURIComponent(query.trim())}`);
     }
   };
+
+  useEffect(() => {
+    const checkScreen = () => setIsDesktop(window.innerWidth >= 768);
+    checkScreen();
+    window.addEventListener("resize", checkScreen);
+    return () => window.removeEventListener("resize", checkScreen);
+  }, []);
   return (
     <header className="backdrop-blur-sm bg-neutral-950/60 fixed top-0 h-16 md:h-22 px-4 md:px-35 w-full flex items-center z-10">
       <nav className="flex items-center justify-between w-full h-10">
@@ -67,8 +74,7 @@ const Header: React.FC = () => {
               className="text-white md:hidden cursor-pointer"
             />
           )}
-          {(showSearch ||
-            (typeof window !== "undefined" && window.innerWidth >= 768)) && (
+          {(showSearch || isDesktop) && (
             <SearchInput
               query={query}
               setQuery={setQuery}

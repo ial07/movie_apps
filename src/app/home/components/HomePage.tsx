@@ -2,7 +2,6 @@
 
 import React, { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { PlayCircle } from "lucide-react";
 import TextTitle from "@/components/TextTitle";
 import Trending from "./Trending";
 import NewRelease from "./NewRelease";
@@ -11,6 +10,7 @@ import { Video } from "@/types/video.type";
 import Link from "next/link";
 import Hero from "@/components/Hero";
 import TrailerFrame from "@/components/TrailerFrame";
+import Image from "next/image";
 
 const HomePage: React.FC = () => {
   const { data: dataTrending, isLoading } = useTrendingMovies();
@@ -39,7 +39,7 @@ const HomePage: React.FC = () => {
             title={dataTrending?.results[0].title || ""}
             sizeMd="large"
           />
-          <p className="text-sm md:text-md text-neutral-400 mb-6 md:mb-12">
+          <p className="text-sm md:text-md text-neutral-400 mb-6 md:mb-12 line-clamp-4">
             {dataTrending?.results[0].overview}
           </p>
 
@@ -49,7 +49,7 @@ const HomePage: React.FC = () => {
               className="bg-primary-300 hover:bg-primary-200 rounded-full p-2 cursor-pointer h-13 w-full md:w-60"
             >
               Watch Trailer
-              <PlayCircle className="bg-white text-primary-300 rounded-full" />
+              <Image src="/Icon/Play.svg" width={20} height={20} alt="Play" />
             </Button>
             <Link href={`/detail/${movieId}`} passHref className="w-full">
               <Button className="backdrop-blur-sm bg-neutral-900/40 hover:bg-neutral-900 border-neutral-900 border rounded-full p-2 cursor-pointer h-13 w-full md:w-60">
