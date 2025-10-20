@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import React from "react";
+import { motion } from "motion/react";
 
 type BoxMovieProps = {
   id: number;
@@ -22,7 +23,13 @@ const BoxMovie: React.FC<BoxMovieProps> = ({
   return (
     <div className="p-1">
       <Link href={`/detail/${id}`} passHref className="cursor-pointer">
-        <div className="flex h-80 overflow-hidden p-0 rounded-xl relative">
+        <motion.div
+          whileHover={{
+            scale: 1.1,
+            transition: { duration: 0.2 },
+          }}
+          className="flex h-80 overflow-hidden p-0 rounded-xl relative"
+        >
           <Image
             src={image}
             width={500}
@@ -36,7 +43,7 @@ const BoxMovie: React.FC<BoxMovieProps> = ({
               {index}
             </div>
           )}
-        </div>
+        </motion.div>
       </Link>
       <Link
         href={`/detail/${id}`}
